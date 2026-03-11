@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Carta Para Você ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:20px;
+    max-width:600px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    font-size:2.5em;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.carta{
+    margin-top:20px;
+    display:none;
+    animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+color:white;
+font-size:20px;
+animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-110vh);opacity:0;}
+}
+
+.resposta{
+margin-top:20px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Para Você ❤️</h1>
+
+<p>Clica em abrir carta.</p>
+
+<button onclick="mostrarCarta()">Abrir a carta 💌</button>
+
+<div class="carta" id="carta">
+
+<p>
+Desde que você apareceu na minha vida, tudo parece mais bonito.
+Seu sorriso ilumina meus dias e sua presença faz meu coração bater diferente.
+</p>
+
+<p>
+Talvez eu não encontre as palavras perfeitas, mas quero que saiba que
+você é muito especial para mim.
+</p>
+
+<p>
+E hoje eu queria te perguntar uma aceita jogar roblox cmg????
+</p>
+
+<p id="contador"></p>
+
+
+</div>
+
+<p>Com Todo Amor</p>
+<p><b>Samuel</b></p>
+
+</div>
+</div>
+
+<script>
+
+function mostrarCarta(){
+document.getElementById("carta").style.display="block";
+document.getElementById("botoes").style.display="block";
+}
+
+function calcularTempo(){
+
+const dataInicio = new Date("2026-02-09"); // MUDE PARA A DATA QUE VOCÊS SE CONHECERAM
+const agora = new Date();
+
+const diff = agora - dataInicio;
+
+const dias = Math.floor(diff / (1000*60*60*24));
+const horas = Math.floor((diff/(1000*60*60)) % 24);
+const minutos = Math.floor((diff/(1000*60)) % 60);
+
+document.getElementById("contador").innerHTML =
+"Já se passaram <b>" + dias + " dias, " + horas + " horas e " + minutos + " minutos</b> desde que te conheci ❤️";
+
+}
+
+setInterval(calcularTempo,1000);
+
+function criarCoracao(){
+
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = (15 + Math.random()*20) + "px";
+heart.style.animationDuration = (4 + Math.random()*3) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+
+}
+
+setInterval(criarCoracao,400);
+
+function aceitou(){
+
+alert("Sabia que você diria sim! ❤️");
+
+for(let i=0;i<50;i++){
+setTimeout(criarCoracao,i*100);
+}
+
+}
+
+</script>
+
+</body>
+</html>
